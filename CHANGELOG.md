@@ -4,6 +4,10 @@ The release workflow uses the section named after the version being released
 as the release description, so every version needs one. `npm version <x.y.z>`
 renames the `Unreleased` heading below to that version.
 
+## 0.4.0
+
+- Interface available in 8 more languages (Simplified Chinese, Japanese, Korean, Spanish, German, French, Brazilian Portuguese and Russian), following Obsidian's language setting.
+
 ## 0.3.0
 
 - Select lines from the numbers, like a code editor: click a number to select its line, drag to select several (the note scrolls along), Shift-click to extend, Alt-click (Option on a Mac) to add another selection. A folded section's number selects the whole section. On by default; switch it off with "Select lines by clicking the numbers".

@@ -6,6 +6,7 @@ import type { EditorView } from '@codemirror/view';
 import { goToLine, hybridLineNumbers } from './src/extension.ts';
 import { NUMBER_MODES, fromVimFlags, isNumberMode, vimFlags } from './src/numbers.ts';
 import type { NumberMode, VimNumberFlags } from './src/numbers.ts';
+import { t } from './src/i18n.ts';
 import { moreDefinitions, renderMore } from './src/more-link.ts';
 
 interface HybridLineNumbersSettings {
@@ -42,15 +43,15 @@ class GoToLineModal extends Modal {
   }
 
   onOpen(): void {
-    this.titleEl.setText('Go to relative line');
+    this.titleEl.setText(t('modal.title'));
     const input = this.contentEl.createEl('input', {
       type: 'text',
       cls: 'hln-goto-input',
-      attr: { placeholder: '+12, -5 or 42', 'aria-label': 'Rows to move, or a line number' },
+      attr: { placeholder: t('modal.placeholder'), 'aria-label': t('modal.label') },
     });
     const hint = this.contentEl.createDiv({
       cls: 'setting-item-description',
-      text: '+ moves down and - moves up that many lines, a folded section counting as one. A plain number goes to that line.',
+      text: t('modal.hint'),
     });
     input.addEventListener('keydown', (event) => {
       if (event.key !== 'Enter' || event.isComposing) return;
@@ -59,7 +60,7 @@ class GoToLineModal extends Modal {
         this.close();
         this.editor.focus();
       } else {
-        hint.setText('Type +12 to move down, -5 to move up, or 42 to go to line 42.');
+        hint.setText(t('modal.invalid'));
         hint.addClass('mod-warning');
       }
     });
@@ -93,9 +94,9 @@ const VIM_OPTIONS: Array<[keyof VimNumberFlags, string]> = [
 ];
 
 const MODE_NAMES: Record<NumberMode, string> = {
-  hybrid: 'Hybrid: line number on the cursor line, distance elsewhere',
-  relative: 'Relative: 0 on the cursor line, distance elsewhere',
-  absolute: 'Absolute: line numbers only',
+  hybrid: t('mode.hybrid'),
+  relative: t('mode.relative'),
+  absolute: t('mode.absolute'),
 };
 
 export default class HybridLineNumbersPlugin extends Plugin {
@@ -114,7 +115,7 @@ export default class HybridLineNumbersPlugin extends Plugin {
 
     this.addCommand({
       id: 'toggle',
-      name: 'Toggle line numbers',
+      name: t('command.toggle'),
       icon: 'list-ordered',
       callback: () => {
         this.settings.enabled = !this.settings.enabled;
@@ -123,7 +124,7 @@ export default class HybridLineNumbersPlugin extends Plugin {
     });
     this.addCommand({
       id: 'next-mode',
-      name: 'Switch to the next numbering mode',
+      name: t('command.nextMode'),
       icon: 'arrow-right-left',
       callback: () => {
         const next = NUMBER_MODES[(NUMBER_MODES.indexOf(this.settings.mode) + 1) % NUMBER_MODES.length];
@@ -135,7 +136,7 @@ export default class HybridLineNumbersPlugin extends Plugin {
 
     this.addCommand({
       id: 'go-to-relative-line',
-      name: 'Go to relative line…',
+      name: t('command.goTo'),
       icon: 'arrow-down-up',
       editorCheckCallback: (checking, editor) => {
         const view = editorView(editor);
@@ -215,22 +216,10 @@ class HybridLineNumbersSettingTab extends PluginSettingTab {
   }
 
   private static readonly TEXT = {
-    enabled: {
-      name: 'Show line numbers',
-      desc: "Replaces Obsidian's own line numbers while it is on, whether or not those are switched on under Editor.",
-    },
-    mode: {
-      name: 'Numbering',
-      desc: 'A folded section counts as one line, the way Vim counts a jump such as 5j.',
-    },
-    absoluteInInsert: {
-      name: 'Absolute numbers in Vim insert mode',
-      desc: 'Relative numbers in normal and visual mode, line numbers while typing. Needs Vim key bindings.',
-    },
-    selectLines: {
-      name: 'Select lines by clicking the numbers',
-      desc: 'Click a number to select its line, drag to select several, Shift-click to extend the selection, Alt-click (Option on a Mac) to add a line as another selection.',
-    },
+    enabled: { name: t('setting.enabled.name'), desc: t('setting.enabled.desc') },
+    mode: { name: t('setting.mode.name'), desc: t('setting.mode.desc') },
+    absoluteInInsert: { name: t('setting.absoluteInInsert.name'), desc: t('setting.absoluteInInsert.desc') },
+    selectLines: { name: t('setting.selectLines.name'), desc: t('setting.selectLines.desc') },
   } as const;
 
   /**
