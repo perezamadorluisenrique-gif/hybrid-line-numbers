@@ -19,6 +19,8 @@ line is.
 _The cursor is on line 12. Every other line shows how far away it is, and the
 folded "Day one" section counts as one line, so `3k` lands on it._
 
+**Interface languages:** English, 简体中文, 日本語, 한국어, Español, Deutsch, Français, Português (Brasil) and Русский, following Obsidian's language setting. A translation that reads wrong? [Open an issue](https://github.com/perezamadorluisenrique-gif/hybrid-line-numbers/issues/new/choose) with the text and what it should say.
+
 ## What it does
 
 - **Hybrid** (the default): the real line number on the cursor line, the
